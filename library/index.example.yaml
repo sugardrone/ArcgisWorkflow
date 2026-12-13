@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "coordinate_conventions": {
+    "bbox_wgs84": "[min_lon, min_lat, max_lon, max_lat] in EPSG:4326",
+    "paths": "workspace-relative POSIX paths"
+  },
+  "entries": []
+}

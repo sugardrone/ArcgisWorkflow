@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "security_note": "Only public service URL templates are listed. Store real credentials in environment variables; never commit tokens or API keys.",
+  "services": [
+    {
+      "id": "cartodb_positron",
+      "name": "CartoDB Positron",
+      "service_type": "XYZ",
+      "url": "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=${CARTO_API_KEY}",
+      "crs": "EPSG:3857",
+      "min_zoom": 0,
+      "max_zoom": 20,
+      "attribution": "© OpenStreetMap contributors, © CARTO",
+      "credential_env": "CARTO_API_KEY",
+      "requires_credential": true,
+      "enabled": false,
+      "notes": "Light Positron raster tiles. Check current CARTO plan, attribution, and usage limits before activation."
+    },
+    {
+      "id": "esri_world_imagery",
+      "name": "Esri World Imagery",
+      "service_type": "XYZ",
+      "url": "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${ARCGIS_ACCESS_TOKEN}",
+      "crs": "EPSG:3857",
+      "min_zoom": 0,
+      "max_zoom": 23,
+      "attribution": "Read the current service metadata/terms and display its required Esri and source-provider attribution.",
+      "credential_env": "ARCGIS_ACCESS_TOKEN",
+      "requires_credential": true,
+      "enabled": false,
+      "notes": "Use a valid ArcGIS access token and verify service terms, coverage, and attribution for the intended use."
+    },
+    {
+      "id": "tianditu_vec_wmts_placeholder",
+      "name": "天地图矢量 + 注记（占位模板）",
+      "service_type": "WMTS",
+      "capabilities_url": "https://t0.tianditu.gov.cn/vec_w/wmts?SERVICE=WMTS&REQUEST=GetCapabilities&tk=${TIANDITU_TK}",
+      "layers": ["vec", "cva"],
+      "matrix_set": "w",
+      "crs": "EPSG:3857",
+      "credential_env": "TIANDITU_TK",
+      "requires_credential": true,
+      "enabled": false,
+      "attribution": "按天地图服务条款及服务元数据要求标注",
+      "notes": "占位模板；申请并配置有效 TK 后，先读取 capabilities 并核验图层、矩阵集、坐标系及许可。"
+    }
+  ]
+}
